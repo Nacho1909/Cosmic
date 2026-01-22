@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMIC // PREMIER SCRIPT ARCHIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Roboto+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="console-text" id="console-output"></div>
+    </div>
+
+    <div id="auth-wall">
+        <div class="auth-card">
+            <div class="logo mb-40">COSMIC</div>
+            <div class="input-group">
+                <label>Email / Correo</label>
+                <input type="email" id="reg-email" placeholder="root@cosmic.com">
+            </div>
+            <div class="input-group">
+                <label>Password / Contraseña</label>
+                <input type="password" id="reg-pass" placeholder="••••••••">
+            </div>
+            <button class="btn-buy" onclick="accessApp()">Initialize Cosmic Protocol</button>
+        </div>
+    </div>
+
+    <div id="main-app">
+        <header>
+            <div class="logo">COSMIC</div>
+            <div class="shop-header">
+                <span class="shop-label">SHOP BY COSMIC</span>
+                <a href="https://discord.gg/X4EURSyxPp" target="_blank" class="btn-discord-nav">UNIRSE A DISCORD</a>
+            </div>
+        </header>
+
+        <div class="shop-container">
+            <div class="card" style="animation-delay: 0.1s;">
+                <div class="tag">[HACK-01] STABLE</div>
+                <h3>Cosmic Hack</h3>
+                <p>Script universal: Aimbot, ESP, Fly. El estándar de oro para Roblox.</p>
+                <div class="price">$5.000 ARS</div>
+                <button class="btn-buy" onclick="openCheckout('Cosmic Hack', '$5.000 ARS')">Purchase</button>
+            </div>
+
+            <div class="card" style="animation-delay: 0.2s;">
+                <div class="tag">[HACK-02] SPECIALIZED</div>
+                <h3>Cosmic MM2</h3>
+                <p>MM2: Aimbot, Sherif Kill Aura, Velocidad y detección de roles.</p>
+                <div class="price">FREE / GRATIS</div>
+                <button class="btn-buy" onclick="openCheckout('Cosmic MM2', 'FREE')">Get for Free</button>
+            </div>
+
+            <div class="card" style="animation-delay: 0.3s;">
+                <div class="tag">[CURRENCY] STOCK: HIGH</div>
+                <h3>Robux</h3>
+                <p>Entrega inmediata de Robux. Seleccioná tu pack de créditos virtuales.</p>
+                <div class="price">Desde $7.600 ARS</div>
+                <button class="btn-buy" onclick="openCheckout('Robux', 'Multi')">Select Pack</button>
+            </div>
+
+            <div class="card" style="animation-delay: 0.4s;">
+                <div class="tag">[CURRENCY] DISCOUNTED</div>
+                <h3>Pavos (Fortnite)</h3>
+                <p>Créditos para Fortnite con las tarifas más bajas del mercado.</p>
+                <div class="price">Desde $5.000 ARS</div>
+                <button class="btn-buy" onclick="openCheckout('Pavos', 'Multi')">Select Pack</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay">
+        <div class="modal">
+            <span class="close-modal" onclick="closeModal()">CLOSE [X]</span>
+            <h2 id="m-product">PRODUCTO</h2>
+            <span class="order-id-tag" id="m-order-num">ORDEN: #CMS-000000</span>
+
+            <div class="payment-box">
+                <div class="payment-info">
+                    <label>PAGO VÍA MERCADO PAGO</label>
+                    <div class="alias">Alias: <b id="alias-val">Cosmic19</b></div>
+                    <div class="name">Nombre: Ignacio Rossi</div>
+                </div>
+                <button class="btn-copy-alias" onclick="copyAlias()">COPIAR ALIAS</button>
+            </div>
+
+            <div class="input-group" id="pack-selector-div" style="display:none;">
+                <label>Pack Seleccionado</label>
+                <select id="variant-select"></select>
+            </div>
+
+            <div class="input-group">
+                <label>Tu Alias</label>
+                <input type="text" id="buy-alias" placeholder="Nick o Nombre">
+            </div>
+
+            <div class="input-group">
+                <label>Confirmar Email</label>
+                <input type="email" id="buy-email">
+            </div>
+
+            <div class="input-group">
+                <label>Discord ID</label>
+                <input type="text" id="buy-discord" placeholder="usuario#0000">
+            </div>
+
+            <div class="discord-warning">
+                ⚠️ Una vez realizado el pago, hacé clic en el botón de abajo. En el servidor de Discord <b>abrí un
+                    ticket y enviá la captura del comprobante</b> para recibir tu producto.
+            </div>
+
+            <button class="btn-buy discord-bg" id="btn-confirm" onclick="finishOrder()">
+                CONFIRMAR PAGO Y ABRIR TICKET
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Cosmic Service Worker Registered'))
+                .catch(err => console.error('SW Error:', err));
+        }
+    </script>
+</body>
+
+</html>
