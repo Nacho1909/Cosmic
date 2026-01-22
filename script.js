@@ -106,7 +106,7 @@ function accessApp() {
 }
 
 function copyAlias() {
-    navigator.clipboard.writeText("Cosmic19");
+    navigator.clipboard.writeText("Cosmic1919");
     const btn = document.querySelector('.btn-copy-alias');
     const originalText = btn.innerText;
     
@@ -191,3 +191,4 @@ async function finishOrder() {
         btn.disabled = false;
     }
 }
+
